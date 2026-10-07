@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Registration Wizard — Enterprise Onboarding</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <h1>Registration Wizard</h1>
+          <p>Enterprise SaaS & FinTech Onboarding</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Wizard Card -->
+    <main class="wizard-card">
+      
+      <!-- Progress Bar & Stepper Header -->
+      <div class="wizard-progress-header">
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="stepper-nav">
+          <div class="step-indicator active" id="stepIndicator1" data-step="1">
+            <div class="step-bubble"><i class="fa-solid fa-user"></i></div>
+            <span class="step-label">Personal Info</span>
+          </div>
+
+          <div class="step-line" id="stepLine1"></div>
+
+          <div class="step-indicator" id="stepIndicator2" data-step="2">
+            <div class="step-bubble"><i class="fa-solid fa-lock"></i></div>
+            <span class="step-label">Account Details</span>
+          </div>
+
+          <div class="step-line" id="stepLine2"></div>
+
+          <div class="step-indicator" id="stepIndicator3" data-step="3">
+            <div class="step-bubble"><i class="fa-solid fa-clipboard-check"></i></div>
+            <span class="step-label">Review & Submit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Form Area -->
+      <form id="wizardForm" class="wizard-form" novalidate>
+
+        <!-- STEP 1: Personal Info -->
+        <section class="wizard-step active" id="step1">
+          <div class="step-heading">
+            <h2>Personal Information</h2>
+            <p>Please enter your legal identity details for account verification.</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- First Name -->
+            <div class="form-group">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="firstName" name="firstName" placeholder="John" autocomplete="given-name">
+                <i class="fa-solid fa-circle-check validation-icon valid-icon"></i>
+                <i class="fa-solid fa-circle-exclamation validation-icon invalid-icon"></i>
+              </div>
+              <span class="error-message" id="firstNameError"></span>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" autocomplete="family-name">
+                <i class="fa-solid fa-circle-check validation-icon valid-icon"></i>
+                <i class="fa-solid fa-circle-exclamation validation-icon invalid-icon"></i>
+              </div>
+              <span class="error-message" id="lastNameError"></span>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group full-width">
+              <label for="dob">Date of Birth <span class="required">*</span> <span class="hint">(Must be at least 18 years old)</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-calendar-days input-icon"></i>
+                <input type="date" id="dob" name="dob">
+                <i class="fa-solid fa-circle-check validation-icon valid-icon"></i>
+                <i class="fa-solid fa-circle-exclamation validation-icon invalid-icon"></i>
+              </div>
+              <span class="error-message" id="dobError"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: Account Details -->
+        <section class="wizard-step" id="step2">
+          <div class="step-heading">
+            <h2>Account Details</h2>
+            <p>Set up your primary login credentials and security parameters.</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- Email -->
+            <div class="form-group full-width">
+              <label for="email">Work Email Address <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="email" name="email" placeholder="john.doe@company.com" autocomplete="email">
+                <i class="fa-solid fa-circle-check validation-icon valid-icon"></i>
+                <i class="fa-solid fa-circle-exclamation validation-icon invalid-icon"></i>
+              </div>
+              <span class="error-message" id="emailError"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password">Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-key input-icon"></i>
+                <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password">
+                <button type="button" class="password-toggle-btn" id="togglePasswordBtn" tabindex="-1" title="Toggle password visibility">
+                  <i class="fa-solid fa-eye" id="passwordEyeIcon"></i>
+                </button>
+              </div>
+              <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-key input-icon"></i>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" autocomplete="new-password">
+                <button type="button" class="password-toggle-btn" id="toggleConfirmPasswordBtn" tabindex="-1" title="Toggle password visibility">
+                  <i class="fa-solid fa-eye" id="confirmPasswordEyeIcon"></i>
+                </button>
+              </div>
+              <span class="error-message" id="confirmPasswordError"></span>
+            </div>
+          </div>
+
+          <!-- Password Checklist Indicator -->
+          <div class="password-strength-card">
+            <span class="strength-title">Security Checklist:</span>
+            <div class="check-items">
+              <span class="check-item" id="chkMinLength"><i class="fa-solid fa-circle-xmark"></i> 8+ Characters</span>
+              <span class="check-item" id="chkMatch"><i class="fa-solid fa-circle-xmark"></i> Passwords Match</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: Review & Submit -->
+        <section class="wizard-step" id="step3">
+          <div class="step-heading">
+            <h2>Review & Submit</h2>
+            <p>Verify your captured profile details before finalizing account creation.</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-section">
+              <div class="summary-section-header">
+                <h3><i class="fa-solid fa-user"></i> Personal Information</h3>
+                <button type="button" class="edit-step-btn" id="editStep1Btn">Edit</button>
+              </div>
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span class="summary-label">First Name</span>
+                  <span class="summary-value" id="reviewFirstName">-</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Last Name</span>
+                  <span class="summary-value" id="reviewLastName">-</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Date of Birth</span>
+                  <span class="summary-value" id="reviewDob">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-section">
+              <div class="summary-section-header">
+                <h3><i class="fa-solid fa-lock"></i> Account Details</h3>
+                <button type="button" class="edit-step-btn" id="editStep2Btn">Edit</button>
+              </div>
+              <div class="summary-grid">
+                <div class="summary-item full">
+                  <span class="summary-label">Email Address</span>
+                  <span class="summary-value" id="reviewEmail">-</span>
+                </div>
+                <div class="summary-item full">
+                  <span class="summary-label">Password</span>
+                  <span class="summary-value" id="reviewPassword">••••••••</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="terms-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="termsCheck">
+              <span class="checkmark"></span>
+              <span class="terms-text">I agree to the Terms of Service and Privacy Policy.</span>
+            </label>
+            <span class="error-message" id="termsError"></span>
+          </div>
+        </section>
+
+        <!-- SUCCESS STATE -->
+        <section class="wizard-step" id="successState">
+          <div class="success-card">
+            <div class="success-icon-wrapper">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p>Your user profile state payload has been successfully compiled and processed.</p>
+            
+            <div class="console-box">
+              <div class="console-box-header">
+                <span><i class="fa-solid fa-terminal"></i> Console.log Payload Output</span>
+                <button type="button" class="copy-json-btn" id="copyJsonBtn"><i class="fa-solid fa-copy"></i> Copy JSON</button>
+              </div>
+              <pre id="jsonDisplay"><code>{}</code></pre>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-reset" id="resetWizardBtn">
+              <i class="fa-solid fa-rotate-right"></i> Start New Registration
+            </button>
+          </div>
+        </section>
+
+        <!-- Navigation Action Buttons -->
+        <div class="form-navigation" id="formNavigation">
+          <button type="button" class="btn btn-secondary" id="backBtn" style="display: none;">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+          
+          <div class="nav-right">
+            <button type="button" class="btn btn-primary" id="nextBtn" disabled>
+              Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;" disabled>
+              Complete Registration <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
